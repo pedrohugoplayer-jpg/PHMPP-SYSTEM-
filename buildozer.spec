@@ -16,8 +16,6 @@ fullscreen = 0
 
 android.permissions =
 
-android.accept_sdk_license = True
-android.skip_update = false
 android.sdk_path = /usr/local/lib/android/sdk
 android.api = 35
 android.accept_sdk_license = True
@@ -25,4 +23,4 @@ android.skip_update = True
 [buildozer]
 
 log_level = 2
-warn_on_root = 1
+warn_on_root = 1 

@@ -19,7 +19,7 @@ android.permissions =
 android.sdk_path = /usr/local/lib/android/sdk
 android.api = 35
 android.accept_sdk_license = True
-android.skip_update = True
+android.skip_update = False 
 [buildozer]
 
 log_level = 2

@@ -10,6 +10,7 @@ source.include_exts = py,png,jpg,jpeg,kv,atlas,json,txt
 version = 8.1.1
 
 requirements = python3,kivy
+p4a.branch = develop
 
 orientation = portrait
 fullscreen = 0

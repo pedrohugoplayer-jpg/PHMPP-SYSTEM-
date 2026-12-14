@@ -36,6 +36,15 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Instalar ferramentas Android
+      
+      - name: Preparar SDK no caminho do Buildozer
+        run: |
+          mkdir -p "$HOME/.buildozer/android/platform/android-sdk"
+          yes | sdkmanager --sdk_root="$HOME/.buildozer/android/platform/android-sdk" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
         run: |
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 

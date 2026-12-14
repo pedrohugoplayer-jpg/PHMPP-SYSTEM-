@@ -47,6 +47,7 @@ jobs:
           mkdir -p "$ANDROID_SDK_ROOT/tools/bin"
           printf '#!/bin/bash\nexec "%s" "$@"\n' "$SDKMANAGER" > "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
           chmod +x "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
+           ln -sfn "$ANDROID_SDK_ROOT/cmdline-tools/22.0" "$ANDROID_SDK_ROOT/cmdline-tools/latest" 
 
       - name: Instalar dependências
         run: |

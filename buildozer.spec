@@ -16,7 +16,7 @@ fullscreen = 0
 
 android.permissions =
 
-android.sdk_path = /usr/local/lib/android/sdk
+android.sdk_path = /home/runner/.buildozer/android/platform/android-sdk
 android.api = 35
 android.accept_sdk_license = True
 android.skip_update = False 

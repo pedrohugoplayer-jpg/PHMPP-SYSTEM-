@@ -1,3 +1,4 @@
+
 name: Build PHMPP SYSTEM APK
 
 on:
@@ -21,15 +22,29 @@ jobs:
         with:
           python-version: '3.10'
 
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Definir Android SDK
+        run: |
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Instalar ferramentas Android
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
       - name: Instalar dependências
         run: |
           sudo apt update
-          sudo apt install -y \
-            git zip unzip openjdk-17-jdk \
-            python3-pip autoconf libtool \
+          sudo apt install -y git zip unzip autoconf libtool \
             pkg-config zlib1g-dev libncurses5-dev \
-            libncursesw5-dev cmake libffi-dev \
-            libssl-dev
+            libncursesw5-dev cmake libffi-dev libssl-dev
 
       - name: Instalar Buildozer
         run: |
@@ -37,11 +52,11 @@ jobs:
           pip install buildozer "Cython<3"
 
       - name: Compilar APK
-        run: |
-          buildozer android debug
+        run: buildozer android debug
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
           name: PHMPP-SYSTEM-APK
           path: bin/*.apk
+

@@ -37,19 +37,16 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Instalar ferramentas Android
-      
-      - name: Corrigir caminho do SDK Manager
         run: |
-          SDKMANAGER="$(command -v sdkmanager)"
-          mkdir -p "$ANDROID_SDK_ROOT/tools/bin"
-          printf '#!/bin/bash\nexec "%s" "$@"\n' "$SDKMANAGER" > "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
-          chmod +x "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
-  run: |
           mkdir -p "$ANDROID_SDK_ROOT"
-          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" \
+          SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_SDK_ROOT" \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
+          mkdir -p "$ANDROID_SDK_ROOT/tools/bin"
+          printf '#!/bin/bash\nexec "%s" "$@"\n' "$SDKMANAGER" > "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
+          chmod +x "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
 
       - name: Instalar dependências
         run: |
@@ -71,4 +68,6 @@ jobs:
         with:
           name: PHMPP-SYSTEM-APK
           path: bin/*.apk
+
+
 

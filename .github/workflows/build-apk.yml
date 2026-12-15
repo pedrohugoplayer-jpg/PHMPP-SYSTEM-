@@ -66,6 +66,12 @@ jobs:
       - name: Verificar assinatura do APK
         run: |
           "$ANDROID_SDK_ROOT/build-tools/35.0.0/apksigner" verify --verbose --print-certs bin/*.apk
+          - name: Verificar compatibilidade Android
+         run: |
+          for apk in bin/*.apk; do
+            echo "=== $apk ==="
+            "$ANDROID_SDK_ROOT/build-tools/35.0.0/aapt" dump badging "$apk" | grep -E "^sdkVersion:|^targetSdkVersion:|^native-code:"
+          done
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
